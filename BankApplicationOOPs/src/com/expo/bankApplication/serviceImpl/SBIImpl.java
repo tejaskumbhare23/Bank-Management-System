@@ -4,24 +4,25 @@ import java.util.Scanner;
 
 import com.expo.bankApplication.model.Account;
 import com.expo.bankApplication.service.RBI;
+import com.expo.bankApplication.validation.Validation;
 
 public class SBIImpl implements RBI {
 
 	Scanner sc = new Scanner(System.in);
 	Account ac = new Account();
+	boolean isCreated=false;
 
 	@Override
 	public void createAccount() {
-		System.out.println("Enter Your Account Number :");
-		int accNo = sc.nextInt();
-		ac.setAccountNumber(accNo);
+		
 
 		System.out.println("Enter Your Name :");
 		String name = sc.next();
 		ac.setName(name);
 
-		System.out.println("Enter Your AadharNumber :");
-		ac.setAdharcardNumber(sc.next());
+		System.out.println("Enter 12 digit AdhaarCard Number");
+		long adhaarNumber = Validation.getAdhaarNumber();
+		ac.setAdharcardNumber(adhaarNumber);
 
 		System.out.println("Enter your PancardNumber :");
 		ac.setPancardNumber(sc.next());
@@ -29,20 +30,28 @@ public class SBIImpl implements RBI {
 		System.out.println("Enter Email ID :");
 		ac.setEmail(sc.next());
 
-		System.out.println("Enter Your Contact Number :");
-		ac.setContact(sc.nextLong());
+		//contact
+		long contactNumber = Validation.getContactNumber();
+		ac.setContact(contactNumber);
+		
 
 		System.out.println("Enter Account Opening Amount :");
-		ac.setAccountBalance(sc.nextDouble());
+		double accountOpeningBalance = Validation.accountOpeningBalance();
+		ac.setAccountBalance(accountOpeningBalance);
 
 		System.out.println("Account Created Successfully...");
+		
+//		System.out.println("Enter Your Account Number :");
+		long accountNumber = Validation.getAccountNumber();
+		ac.setAccountNumber(accountNumber);
+		System.out.println("Your Account no is "+accountNumber);
 	}
 
 	@Override
 	public void showAccountDetails() {
 
 		System.out.println("Enter Account Number :");
-		int accountNo = sc.nextInt();
+		long accountNo = sc.nextLong();
 		if (accountNo == ac.getAccountNumber()) {
 			System.out.println(ac);
 
@@ -56,7 +65,7 @@ public class SBIImpl implements RBI {
 	public void showAccountBalance() {
 
 		System.out.println("Enter Account Number :");
-		int accontNo = sc.nextInt();
+		long accontNo = sc.nextLong();
 		if (accontNo == ac.getAccountNumber()) {
 			System.out.println("Current Balance :" + ac.getAccountBalance());
 		} else {
@@ -69,7 +78,7 @@ public class SBIImpl implements RBI {
 	public void withdrawMoney() {
 
 		System.out.println("Enter Account number :");
-		int accontNo = sc.nextInt();
+		long accontNo = sc.nextLong();
 		if (accontNo == ac.getAccountNumber()) {
 			System.out.println("Enter Amount To be Withdraw :");
 			double amount = sc.nextDouble();
@@ -86,7 +95,7 @@ public class SBIImpl implements RBI {
 	public void depositMoney() {
 
 		System.out.println("Enter Account number :");
-		int accountNo = sc.nextInt();
+		long accountNo = sc.nextLong();
 		if (accountNo == ac.getAccountNumber()) {
 			System.out.println("Enter Amount to Be Deposit :");
 			double amount = sc.nextDouble();
@@ -101,6 +110,12 @@ public class SBIImpl implements RBI {
 
 	@Override
 	public void updateAccountDetails() {
+		
+		if(isCreated==true) {
+		
+		System.out.println("Enter Account Number :");
+		long accountNo=sc.nextLong();
+		if(accountNo==ac.getAccountNumber()) {
 		System.out.println("1.Update Name");
 		System.out.println("2.Update Email");
 		System.out.println("3.Update Contact");
@@ -108,6 +123,8 @@ public class SBIImpl implements RBI {
 		System.out.println("________________________");
 		System.out.println("________________________");
 		System.out.println("Enter Your Choice to Update Info:");
+
+		
 		int choice = sc.nextInt();
 
 		switch (choice) {
@@ -116,7 +133,7 @@ public class SBIImpl implements RBI {
 			System.out.println("Enter New Name :");
 			String name = sc.next();
 			ac.setName(name);
-			System.out.println("Name Updated Successfully from "+ac.getName()+" To "+ name);
+			System.out.println("Name Updated Successfully To "+ name);
 			break;
 
 		case 2:
@@ -130,9 +147,9 @@ public class SBIImpl implements RBI {
 		case 3:
 			System.out.println("Current Contact :" + ac.getContact());
 			System.out.println("Enter New Contact :");
-			long contact = sc.nextLong();
-			ac.setContact(contact);
-			System.out.println("Contact Updated Successfully to " + contact);
+			long contactNumber = Validation.getContactNumber();
+			ac.setContact(contactNumber);
+			System.out.println("Contact Updated Successfully to " + contactNumber);
 			break;
 
 		case 4:
@@ -145,6 +162,12 @@ public class SBIImpl implements RBI {
 
 		}
 
+	}else {
+		System.out.println("Account Doesnt Exists");
 	}
 
+	}else {
+		System.out.println("You Havent Created Account yet,First Create the Account To Access the Features...");
+	}
+	}
 }

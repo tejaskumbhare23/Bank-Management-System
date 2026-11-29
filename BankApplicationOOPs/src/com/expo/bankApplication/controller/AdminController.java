@@ -43,6 +43,7 @@ public class AdminController {
 				break;
 			case 5:
 				rbi.withdrawMoney();
+				break;
 			case 6:
 				rbi.updateAccountDetails();
 				break;

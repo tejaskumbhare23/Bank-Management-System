@@ -2,9 +2,9 @@ package com.expo.bankApplication.model;
 
 public class Account {
 
-	private int accountNumber;
+	private long accountNumber;
 	private String name;
-	private String adharcardNumber;
+	private long adharcardNumber;
 	private String pancardNumber;
 	private long contact;
 	private String email;
@@ -13,11 +13,11 @@ public class Account {
 	
 
 	
-	public int getAccountNumber() {
+	public long getAccountNumber() {
 		return accountNumber;
 	}
-	public void setAccountNumber(int accountNumber) {
-		this.accountNumber = accountNumber;
+	public void setAccountNumber(long accountNumber2) {
+		this.accountNumber = accountNumber2;
 	}
 	public String getName() {
 		return name;
@@ -25,11 +25,11 @@ public class Account {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public String getAdharcardNumber() {
+	public long getAdharcardNumber() {
 		return adharcardNumber;
 	}
-	public void setAdharcardNumber(String adharcardNumber) {
-		this.adharcardNumber = adharcardNumber;
+	public void setAdharcardNumber(long adhaarNumber) {
+		this.adharcardNumber = adhaarNumber;
 	}
 	public String getPancardNumber() {
 		return pancardNumber;
